@@ -7,6 +7,8 @@ let zasilanie: boolean = false;
 let koniec: boolean = false;
 let wygrana: boolean = false;
 
+let tekst: HTMLElement = document.querySelector("#tekst")!;
+
 function start() {
   pokoj = 1;
   energia = MAKS_ENERGIA;
@@ -15,19 +17,21 @@ function start() {
   zasilanie = false;
   koniec = false;
   wygrana = false;
-  console.log("UCIECZKA Z SERWEROWNI. Zasilanie awaryjne wystarczy na 10 tur.");
+  tekst.innerHTML +=
+    "<p>UCIECZKA Z SERWEROWNI. Zasilanie awaryjne wystarczy na 10 tur.</p>";
   pomoc();
   rozejrzyj();
 }
 
 function zakonczTure() {
   energia = energia - 1;
-  console.log("Pozostala energia: " + energia);
+  tekst.innerHTML += "<p>Pozostala energia: " + energia + "</p>";
   if (wygrana) {
-    console.log("WYGRANA! Drzwi otwarte. Mozesz wrocic do domu.");
+    tekst.innerHTML += "<p>WYGRANA! Drzwi otwarte. Mozesz wrocic do domu.</p>";
   } else if (energia === 0) {
     koniec = true;
-    console.log("PRZEGRANA. Zasilanie awaryjne padlo. Wpisz start().");
+    tekst.innerHTML +=
+      "<p>PRZEGRANA. Zasilanie awaryjne padlo. Wpisz start().</p>";
   }
 }
 
@@ -46,29 +50,31 @@ function nazwaPokoju(numer: number): string {
   }
 }
 function pomoc() {
-  console.log(
-    'Dostepne: start(), pomoc(), stan(), mapa(), rozejrzyj(), zakonczTure(), idz("lewo") idz("prawo"), akcja("karta"), akcja("bezpiecznik"), akcja("napraw"), akcja("wyjdz")',
-  );
-  console.log("Kazdy udany ruch i wykonana akcja kosztuja dokladnie 1 energie");
+  tekst.innerHTML +=
+    '<p>Dostepne: start(), pomoc(), stan(), mapa(), rozejrzyj(), zakonczTure(), idz("lewo") idz("prawo"), akcja("karta"), akcja("bezpiecznik"), akcja("napraw"), akcja("wyjdz")<br />';
+  tekst.innerHTML +=
+    "Kazdy udany ruch i wykonana akcja kosztuja dokladnie 1 energie</p>";
 }
 function stan() {
-  console.log("Pokoj: " + nazwaPokoju(pokoj));
-  console.log("Energia: " + energia);
-  console.log("Karta: " + (karta ? "tak" : "nie"));
-  console.log("Bezpiecznik: " + (bezpiecznik ? "tak" : "nie"));
-  console.log("Zasilanie: " + (zasilanie ? "tak" : "nie"));
+  tekst.innerHTML += "<p>Pokoj: " + nazwaPokoju(pokoj) + "<br />";
+  tekst.innerHTML += "Energia: " + energia + "<br />";
+  tekst.innerHTML += "Karta: " + (karta ? "tak" : "nie") + "<br />";
+  tekst.innerHTML += "Bezpiecznik: " + (bezpiecznik ? "tak" : "nie") + "<br />";
+  tekst.innerHTML += "Zasilanie: " + (zasilanie ? "tak" : "nie") + "<br />";
   if (koniec) {
-    console.log("Stan gry: " + (wygrana ? "wygrana" : "przegrana"));
+    tekst.innerHTML +=
+      "Stan gry: " + (wygrana ? "wygrana" : "przegrana") + "</p>";
   } else {
-    console.log("Stan gry: w trakcie");
+    tekst.innerHTML += "Stan gry: w trakcie</p>";
   }
 }
 function mapa() {
   for (let numer = 1; numer <= 4; numer = numer + 1) {
     if (numer === pokoj) {
-      console.log(numer + " " + nazwaPokoju(numer) + " <-- jestes tutaj");
+      tekst.innerHTML +=
+        "<p>" + numer + " " + nazwaPokoju(numer) + " <-- jestes tutaj</p>";
     } else {
-      console.log(numer + " " + nazwaPokoju(numer));
+      tekst.innerHTML += "<p>" + numer + " " + nazwaPokoju(numer) + "</p>";
     }
   }
 }
@@ -127,23 +133,24 @@ function idz(kierunek: string) {
   }
 
   pokoj = nastepnyPokoj;
-  console.log(rozejrzyj());
+  tekst.innerHTML += "<p>" + rozejrzyj() + "</p>";
   zakonczTure();
   return;
 }
 
 function akcja(co: string) {
   if (koniec) {
-    return "Gra sie zakonczyla";
+    tekst.innerHTML += "<p>Gra sie zakonczyla</p>";
+    return;
   }
 
   switch (co) {
     case "karta": {
       if (pokoj == 1 && karta == false) {
         karta = true;
-        console.log("Zabierasz karte");
+        tekst.innerHTML += "<p>Zabierasz karte</p>";
       } else {
-        return console.log("Tutaj nie ma karty do zabrania");
+        return (tekst.innerHTML += "<p>Tutaj nie ma karty do zabrania</p>");
       }
 
       break;
@@ -151,9 +158,10 @@ function akcja(co: string) {
     case "bezpiecznik": {
       if (pokoj == 2 && bezpiecznik == false && zasilanie == false) {
         bezpiecznik = true;
-        console.log("Zabierasz bezpiecznik");
+        tekst.innerHTML += "<p>Zabierasz bezpiecznik</p>";
       } else {
-        return console.log("Tutaj nie ma bezpiecznika do zabrania");
+        return (tekst.innerHTML +=
+          "<p>Tutaj nie ma bezpiecznika do zabrania</p>");
       }
 
       break;
@@ -162,13 +170,15 @@ function akcja(co: string) {
       if (pokoj == 3 && bezpiecznik == true && zasilanie == false) {
         bezpiecznik = false;
         zasilanie = true;
-        console.log("Zasilanie zostalo naprawione");
+        tekst.innerHTML += "<p>Zasilanie zostalo naprawione</p>";
       } else if (pokoj != 3) {
-        return console.log("Tutaj nie ma zasilania");
+        return (tekst.innerHTML += "<p>Tutaj nie ma zasilania</p>");
       } else if (zasilanie == true) {
-        return console.log("Zasilanie zostalo juz wczesniej naprawione");
+        return (tekst.innerHTML +=
+          "<p>Zasilanie zostalo juz wczesniej naprawione</p>");
       } else {
-        return console.log("Nie jestes w stanie naprawic zasilania");
+        return (tekst.innerHTML +=
+          "<p>Nie jestes w stanie naprawic zasilania</p>");
       }
 
       break;
@@ -178,24 +188,22 @@ function akcja(co: string) {
         wygrana = true;
         koniec = true;
       } else if (pokoj != 4) {
-        return console.log(
-          "Nie znajdujesz sie w pokoju, w ktorym jest wyjscie",
-        );
+        return (tekst.innerHTML +=
+          "<p>Nie znajdujesz sie w pokoju, w ktorym jest wyjscie</p>");
       } else if (karta == false) {
-        return console.log("Nie masz karty");
+        tekst.innerHTML += "<p>Nie masz karty</p>";
       } else {
-        return console.log("Zasilanie nie zostalo naprawione");
+        return (tekst.innerHTML += "<p>Zasilanie nie zostalo naprawione</p>");
       }
 
       break;
     }
     default: {
-      return console.log("Nieznana akcja");
+      return (tekst.innerHTML += "<p>Nieznana akcja</p>");
     }
   }
 
   zakonczTure();
-  console.log("Akcje do uzupelnienia");
+  tekst.innerHTML += "<p>Akcje do uzupelnienia</p>";
+  return;
 }
-
-start();
